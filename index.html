@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Simulateur Yu-Gi-Oh!</title>
+<meta name="description" content="Un simulateur Yu-Gi-Oh! dans le navigateur, pour s’entraîner contre des robots qui jouent les decks du moment.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulateur Yu-Gi-Oh!">
+<meta property="og:description" content="Un simulateur Yu-Gi-Oh! dans le navigateur, pour s’entraîner contre des robots qui jouent les decks du moment.">
+<meta property="og:url" content="https://egod4n.github.io/simulateur-yugioh/">
+<meta property="og:image" content="https://egod4n.github.io/simulateur-yugioh/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#22130a;--orange:#dd8a4e;--teal:#1f8a78;--pink:#a83a75;--cream:#fbeedd;--night:#1b1720}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--orange);color:var(--ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4.4vw,44px)}h3{font-size:24px;font-weight:700}
+p{margin:0;max-width:62ch}
+img,video{display:block;width:100%;height:auto;border-radius:6px;background:var(--night)}
+section,footer{padding:clamp(36px,6vw,76px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto;display:grid;gap:clamp(24px,3.5vw,44px)}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center}
+.txt{display:grid;gap:16px;align-content:center}
+.frame{padding:10px;background:var(--night);border-radius:12px;box-shadow:0 10px 0 #0003}
+.box{background:var(--cream);color:var(--ink);border:3px solid #7a4320;padding:16px 18px;border-radius:4px}
+.box b{display:block}
+.teal{background:var(--teal);color:#fff}.pink{background:var(--pink);color:#fff}.night{background:var(--night);color:#f3eef7}.cream{background:var(--cream)}
+figure{margin:0;display:grid;gap:10px}figcaption{font-size:16px}
+.wide{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:center}
+.three{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.three div{display:grid;gap:10px;align-content:start}
+.bars{display:grid;gap:14px;margin:0}
+.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.bars dt{font-weight:500}.bars dd{margin:0;font-weight:700}
+.bars i{grid-column:1/-1;height:16px;background:#0000001f;border-radius:3px;overflow:hidden}
+.bars i::before{content:"";display:block;height:100%;width:var(--v);background:var(--pink)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:2px solid #ffffff59}
+li>span{font-weight:700}li div{display:grid;gap:4px}
+li.now{background:var(--cream);color:var(--ink);padding:18px;margin-inline:-18px;border:0;border-radius:4px}li.now+li{border:0}
+footer{font-size:16px}footer .in{gap:12px}
+@media(max-width:760px){.wide{grid-template-columns:minmax(0,1fr)}li{grid-template-columns:minmax(0,1fr)}li.now{margin-inline:-8px}}
+video{cursor:pointer}
+</style></head><body>
+
+<section><div class="in two">
+ <div class="txt">
+  <h1>Un simulateur <span style="white-space:nowrap">Yu-Gi-Oh!</span> pour s'entraîner contre de vrais decks</h1>
+  <p>Les règles sont automatiques et les robots jouent des decks de tournoi actuels. Tout se passe dans le navigateur, en format TCG et avec la banlist à jour.</p>
+  <div class="box"><b>[Projet personnel / En développement]</b>Le but : s'entraîner seul quand on veut, puis jouer entre amis avant les tournois, même sans avoir ses cartes sous la main. Pour l'instant, le simulateur ne tourne que sur mon PC. L'accès à distance est la prochaine grande étape.</div>
+ </div>
+ <figure><div class="frame"><video autoplay muted loop playsinline src="combo.mp4" poster="combo.webp" width="1000" height="886" aria-label="Le robot Toon Tri-Brigade enchaîne son combo : il invoque plusieurs monstres, puis termine avec Shuraig, Evil Box, Mind Scan et Toon Terror en jeu."></video></div>
+ <figcaption>Le robot Toon Tri-Brigade joue son premier tour, en vitesse rapide. Il trouve ce combo lui-même. Un clic met la vidéo en pause.</figcaption></figure>
+</div></section>
+
+<section class="teal"><div class="in">
+ <div class="in wide">
+  <figure class="frame"><video autoplay muted loop playsinline src="jouer.mp4" poster="jouer.webp" width="1200" height="674" aria-label="Un joueur active Perfect Toon World, choisit Funny Dark Rabbit dans son Deck puis l'invoque."></video></figure>
+  <div class="txt"><h2>On clique, le jeu applique les règles</h2><p>Les cartes jouables sont entourées. Un clic montre les actions possibles, et le simulateur gère les chaînes, les coûts, les cibles et les dégâts.</p><p>On peut affronter un robot ou regarder deux robots s'affronter, à trois vitesses.</p></div>
+ </div>
+ <div class="three">
+  <div><img src="effet.webp" loading="lazy" width="760" height="560" alt="Le texte de Perfect Toon World, avec l'effet activable surligné en orange."><h3>L'effet est surligné</h3><p>Avant d'activer une carte, on voit dans son texte quel effet va partir.</p></div>
+  <div><img src="interdits.webp" loading="lazy" width="925" height="682" alt="Un bandeau annonce un nouvel interdit : 5 effets de monstres au plus par tour."><h3>Les interdits restent visibles</h3><p>Shatranga, Droll, un Dominus joué de la main : ce qui est bloqué est affiché, pour les deux joueurs.</p></div>
+  <div><img src="signaler.webp" loading="lazy" width="760" height="560" alt="La fenêtre Signaler un problème, ouverte pendant un duel."><h3>Un bug se signale en plein duel</h3><p>Le bouton enregistre la partie. Je peux ensuite la rejouer jusqu'au moment exact et corriger.</p></div>
+ </div>
+</div></section>
+
+<section class="night"><div class="in wide">
+ <figure><video autoplay muted loop playsinline src="editeur.mp4" poster="editeur.webp" width="1200" height="674" aria-label="Dans l'éditeur, une recherche « dragon blanc » puis l'ajout d'une carte au deck."></video></figure>
+ <div class="txt"><h2>Un éditeur avec plus de 14 000 cartes</h2><p>La recherche se fait par nom français ou anglais, par texte d'effet, par type ou par archétype.</p><p>On ajoute les cartes par clic ou par glisser-déposer, et la banlist est vérifiée en direct. Un mode sans banlist existe aussi.</p><p>Les decks s'importent et s'exportent en <strong>.ydk</strong>, le format d'EDOPro.</p></div>
+</div></section>
+
+<section class="cream"><div class="in two">
+ <div class="txt"><h2>Des robots qui savent s'adapter</h2>
+  <p><strong>Angelechy</strong> et <strong>Toon Tri-Brigade</strong> ont chacun leur robot. Ils connaissent leur combo, gardent leurs hand traps pour les bonnes cibles et changent de plan quand on les interrompt.</p>
+  <p>Tous les autres decks, dont <strong>Elfnote</strong> et les vôtres, sont joués par un robot généraliste. Il se débrouille, mais ne connaît aucun combo.</p>
+  <p>Aucun ne triche : un robot ne voit que ce qu'un joueur verrait à sa place.</p></div>
+ <div class="txt"><h3>Toon Tri-Brigade réussit son terrain complet</h3>
+  <dl class="bars">
+   <div><dt>Sans interruption</dt><dd>57 mains sur 60</dd><i style="--v:95%"></i></div>
+   <div><dt>Face à Effect Veiler</dt><dd>47 sur 60</dd><i style="--v:78%"></i></div>
+   <div><dt>Face à Ash Blossom</dt><dd>33 sur 60</dd><i style="--v:55%"></i></div>
+   <div><dt>Face à Ghost Ogre</dt><dd>32 sur 60</dd><i style="--v:53%"></i></div>
+   <div><dt>Face à Droll</dt><dd>3 sur 60</dd><i style="--v:5%"></i></div>
+  </dl>
+  <p>Complet : Evil Box, Toon Terror, Shuraig, et Mind Scan ou Cooky. Mesuré sur des mains contenant au moins une carte de départ. Sous Droll, le robot change de but : il pose le plus d’interactions possible au lieu du terrain complet.</p></div>
+</div></section>
+
+<section class="pink"><div class="in"><h2>Où en est le projet</h2><ol>
+ <li><span>Fait</span><div><h3>Duels, decks et signalements</h3><p>Le plateau, l'éditeur, les options et le signalement de bugs fonctionnent.</p></div></li>
+ <li class="now"><span>En cours</span><div><h3>De meilleurs robots</h3><p>Le robot Toon Tri-Brigade est en plein test. Un robot dédié à Elfnote pourrait suivre.</p></div></li>
+ <li><span>Ensuite</span><div><h3>Sur téléphone et à distance</h3><p>Un plateau adapté au mobile, et une simple adresse web avec un code d'invitation. Rien à installer.</p></div></li>
+ <li><span>Plus tard</span><div><h3>Des duels entre amis</h3><p>Un salon avec un code à partager, des matchs en trois manches avec Side Deck, un chronomètre et la reprise après une coupure.</p></div></li>
+ <li><span>Peut-être</span><div><h3>Des robots qui apprennent</h3><p>Des robots entraînés à partir de parties jouées, au lieu de suivre des règles écrites.</p></div></li>
+</ol></div></section>
+
+<footer class="night"><div class="in"><p>Le moteur de règles et les scripts de cartes viennent de la communauté EDOPro (Project Ignis). Sans eux, ce projet n'existerait pas.</p><p>Projet de fan à usage privé, sans lien avec Konami. Yu-Gi-Oh!, les cartes et leurs illustrations appartiennent à leurs ayants droit.</p></div></footer>
+<script>{
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+for(const v of document.querySelectorAll("video")){
+ if(calm){v.autoplay=false;v.pause();v.controls=true;continue}
+ v.addEventListener("click",()=>v.paused?v.play():v.pause());
+}
+}</script>
+</body></html>
