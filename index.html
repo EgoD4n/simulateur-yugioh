@@ -40,6 +40,7 @@ li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:1
 li>span{font-weight:700}li div{display:grid;gap:4px}
 li.now{background:var(--cream);color:var(--ink);padding:18px;margin-inline:-18px;border:0;border-radius:4px}li.now+li{border:0}
 footer{font-size:16px}footer .in{gap:12px}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px);max-width:560px;width:100%;margin-inline:auto}
 @media(max-width:760px){.wide{grid-template-columns:minmax(0,1fr)}li{grid-template-columns:minmax(0,1fr)}li.now{margin-inline:-8px}}
 video{cursor:pointer}
 </style></head><body>
@@ -48,7 +49,7 @@ video{cursor:pointer}
  <div class="txt">
   <h1>Un simulateur <span style="white-space:nowrap">Yu-Gi-Oh!</span> pour s'entraîner contre de vrais decks</h1>
   <p>Les règles sont automatiques et les robots jouent des decks de tournoi actuels. Tout se passe dans le navigateur, en format TCG et avec la banlist à jour.</p>
-  <div class="box"><b>[Projet personnel / En développement]</b>Le but : s'entraîner seul quand on veut, puis jouer entre amis avant les tournois, même sans avoir ses cartes sous la main. Pour l'instant, le simulateur ne tourne que sur mon PC. L'accès à distance est la prochaine grande étape.</div>
+  <div class="box"><b>[Projet personnel / En développement]</b>Le but : s'entraîner seul quand on veut, puis jouer entre amis avant les tournois, même sans avoir ses cartes sous la main. Le simulateur tourne sur mon PC, et on peut maintenant y jouer à distance, même depuis un téléphone. L'accès se fait sur invitation.</div>
  </div>
  <figure><div class="frame"><video autoplay muted loop playsinline src="combo.mp4" poster="combo.webp" width="1000" height="886" aria-label="Le robot Toon Tri-Brigade enchaîne son combo : il invoque plusieurs monstres, puis termine avec Shuraig, Evil Box, Mind Scan et Toon Terror en jeu."></video></div>
  <figcaption>Le robot Toon Tri-Brigade joue son premier tour, en vitesse rapide. Il trouve ce combo lui-même. Un clic met la vidéo en pause.</figcaption></figure>
@@ -71,15 +72,20 @@ video{cursor:pointer}
  <div class="txt"><h2>Un éditeur avec plus de 14 000 cartes</h2><p>La recherche se fait par nom français ou anglais, par texte d'effet, par type ou par archétype.</p><p>On ajoute les cartes par clic ou par glisser-déposer, et la banlist est vérifiée en direct. Un mode sans banlist existe aussi.</p><p>Les decks s'importent et s'exportent en <strong>.ydk</strong>, le format d'EDOPro.</p></div>
 </div></section>
 
+<section><div class="in two">
+ <div class="txt"><h2>Sur téléphone, sans rien installer</h2><p>Le plateau, l'éditeur et les options s'adaptent au téléphone, en portrait comme en paysage. Tout se fait au doigt.</p><p>Chaque invité reçoit un code personnel. Il retrouve son pseudo et ses decks sur tous ses appareils, et peut jouer contre un robot en même temps que les autres.</p><p>Il faut une connexion Internet, et que mon PC soit allumé.</p></div>
+ <div class="phones"><div class="frame"><img src="telephone.webp" loading="lazy" width="780" height="1560" alt="Un duel affiché en portrait sur un téléphone, avec le terrain des deux joueurs."></div><div class="frame"><img src="telephone-editeur.webp" loading="lazy" width="780" height="1560" alt="L'éditeur de decks sur un téléphone, avec les 40 cartes du Main Deck."></div></div>
+</div></section>
+
 <section class="cream"><div class="in two">
  <div class="txt"><h2>Des robots qui savent s'adapter</h2>
-  <p><strong>Angelechy</strong>, <strong>Toon Tri-Brigade</strong> et <strong>Elfnote</strong> ont chacun leur robot. Ils connaissent leur combo, gardent leurs hand traps pour les bonnes cibles et changent de plan quand on les interrompt.</p>
+  <p><strong>Angelechy</strong>, <strong>Toon Tri-Brigade</strong> et <strong>Elfnote</strong> ont chacun leur robot. Ils connaissent leur combo, gardent leurs hand traps pour les bonnes cibles et changent de plan quand on les interrompt. Dès que leurs dégâts suffisent pour gagner, ils attaquent.</p>
   <p>Tous les autres decks, dont les vôtres, sont joués par un robot généraliste. Il se débrouille, mais ne connaît aucun combo.</p>
   <p>Aucun ne triche : un robot ne voit que ce qu'un joueur verrait à sa place.</p></div>
  <div class="txt"><h3>Toon Tri-Brigade réussit son terrain complet</h3>
   <dl class="bars">
-   <div><dt>Sans interruption</dt><dd>57 mains sur 60</dd><i style="--v:95%"></i></div>
-   <div><dt>Face à Effect Veiler</dt><dd>47 sur 60</dd><i style="--v:78%"></i></div>
+   <div><dt>Sans interruption</dt><dd>56 mains sur 60</dd><i style="--v:93%"></i></div>
+   <div><dt>Face à Effect Veiler</dt><dd>50 sur 60</dd><i style="--v:83%"></i></div>
    <div><dt>Face à Ash Blossom</dt><dd>33 sur 60</dd><i style="--v:55%"></i></div>
    <div><dt>Face à Ghost Ogre</dt><dd>32 sur 60</dd><i style="--v:53%"></i></div>
    <div><dt>Face à Droll</dt><dd>3 sur 60</dd><i style="--v:5%"></i></div>
@@ -88,19 +94,18 @@ video{cursor:pointer}
   <h3>Elfnote, le petit dernier</h3>
   <dl class="bars">
    <div><dt>Sans interruption</dt><dd>52 mains sur 60</dd><i style="--v:87%"></i></div>
-   <div><dt>Face à Ash Blossom</dt><dd>17 sur 60</dd><i style="--v:28%"></i></div>
-   <div><dt>Face à Ghost Ogre</dt><dd>13 sur 60</dd><i style="--v:22%"></i></div>
-   <div><dt>Face à Effect Veiler</dt><dd>10 sur 60</dd><i style="--v:17%"></i></div>
+   <div><dt>Face à Ghost Ogre</dt><dd>23 sur 60</dd><i style="--v:38%"></i></div>
+   <div><dt>Face à Ash Blossom</dt><dd>16 sur 60</dd><i style="--v:27%"></i></div>
+   <div><dt>Face à Effect Veiler</dt><dd>9 sur 60</dd><i style="--v:15%"></i></div>
    <div><dt>Face à Droll</dt><dd>0 sur 60</dd><i style="--v:0%"></i></div>
   </dl>
   <p>Complet : Medicurius, Theorealize Medius, Photon Lord et June Pride, sur le même type de mains. Son terrain est redoutable, mais il se remet moins bien d’une hand trap que le robot Toon.</p></div>
 </div></section>
 
 <section class="pink"><div class="in"><h2>Où en est le projet</h2><ol>
- <li><span>Fait</span><div><h3>Duels, decks et signalements</h3><p>Le plateau, l'éditeur, les options et le signalement de bugs fonctionnent.</p></div></li>
- <li class="now"><span>En cours</span><div><h3>De meilleurs robots</h3><p>Angelechy, Toon Tri-Brigade et Elfnote ont leur robot dédié. Leurs erreurs sont corrigées au fil des duels.</p></div></li>
- <li><span>Ensuite</span><div><h3>Sur téléphone et à distance</h3><p>Un plateau adapté au mobile, et une simple adresse web avec un code d'invitation. Rien à installer.</p></div></li>
- <li><span>Plus tard</span><div><h3>Des duels entre amis</h3><p>Un salon avec un code à partager, des matchs en trois manches avec Side Deck, un chronomètre et la reprise après une coupure.</p></div></li>
+ <li><span>Fait</span><div><h3>Duels, decks et trois robots</h3><p>Le plateau, l'éditeur, les options et le signalement de bugs fonctionnent. Angelechy, Toon Tri-Brigade et Elfnote ont leur robot dédié, corrigé au fil des duels.</p></div></li>
+ <li class="now"><span>En cours</span><div><h3>Sur téléphone et à distance</h3><p>On joue déjà depuis un téléphone, avec un code d'invitation. Restent une icône sur l'écran d'accueil et l'export de tous ses decks d'un coup.</p></div></li>
+ <li><span>Ensuite</span><div><h3>Des duels entre amis</h3><p>Un salon avec un code à partager, des matchs en trois manches avec Side Deck, un chronomètre et la reprise après une coupure.</p></div></li>
  <li><span>Peut-être</span><div><h3>Des robots qui apprennent</h3><p>Des robots entraînés à partir de parties jouées, au lieu de suivre des règles écrites.</p></div></li>
 </ol></div></section>
 
